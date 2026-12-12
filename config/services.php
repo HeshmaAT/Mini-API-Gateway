@@ -2,6 +2,12 @@
 
 return [
 
+    'gateway' => [
+        'users' => ['base_url' => env('USERS_SERVICE_URL', 'http://127.0.0.1:8001')],
+        'orders' => ['base_url' => env('ORDERS_SERVICE_URL', 'http://127.0.0.1:8002')],
+        'timeout' => (int) env('GATEWAY_TIMEOUT', 10),
+    ],
+
     /*
     |--------------------------------------------------------------------------
     | Third Party Services
