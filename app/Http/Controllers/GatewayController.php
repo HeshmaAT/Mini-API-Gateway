@@ -18,7 +18,13 @@ class GatewayController extends Controller
             'type' => ['required', 'string'],
         ]);
 
-        $handler = $this->decorators->build($validated['type']);
+        $types = array_map('trim', explode(',', $validated['type']));
+
+        try {
+            $handler = $this->decorators->build($types);
+        } catch (InvalidArgumentException) {
+            return response()->json(['message' => 'Unknown decorator type'], 400);
+        }
 
         return $handler->handle($request, $service, $path);
     }

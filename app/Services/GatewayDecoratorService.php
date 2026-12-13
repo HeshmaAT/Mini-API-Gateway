@@ -20,10 +20,20 @@ class GatewayDecoratorService
     {
     }
 
-    public function build(string $type): RequestHandler
+    public function build(array $types): RequestHandler
     {
-        $decorator = self::DECORATORS[$type] ?? null;
+        $handler = $this->gateway;
 
-        return app()->make($decorator, ['next' => $this->gateway]);
+        foreach (array_reverse($types) as $type) {
+            $decorator = self::DECORATORS[$type] ?? null;
+
+            if (! $decorator) {
+                throw new InvalidArgumentException("Unknown gateway decorator type: {$type}");
+            }
+
+            $handler = app()->make($decorator, ['next' => $handler]);
+        }
+
+        return $handler;
     }
 }
