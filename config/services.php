@@ -6,6 +6,11 @@ return [
         'users' => ['base_url' => env('USERS_SERVICE_URL', 'http://127.0.0.1:8001')],
         'orders' => ['base_url' => env('ORDERS_SERVICE_URL', 'http://127.0.0.1:8002')],
         'timeout' => (int) env('GATEWAY_TIMEOUT', 10),
+        'api_key' => env('GATEWAY_API_KEY', 'TEST@123'),
+        'rate_limit' => [
+            'capacity' => (int) env('GATEWAY_RATE_LIMIT', 10),
+            'period_seconds' => (int) env('GATEWAY_RATE_PERIOD_SECONDS', 60),
+        ],
     ],
 
     /*
