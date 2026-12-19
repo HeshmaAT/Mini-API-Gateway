@@ -4,7 +4,10 @@ return [
 
     'gateway' => [
         'users' => ['base_url' => env('USERS_SERVICE_URL', 'http://127.0.0.1:8001')],
-        'orders' => ['base_url' => env('ORDERS_SERVICE_URL', 'http://127.0.0.1:8002')],
+        'orders' => [
+            'base_url' => env('ORDERS_SERVICE_URL', 'http://127.0.0.1:8002'),
+            'client' => 'App\\Services\\CachingOrdersProxy',
+        ],
         'timeout' => (int) env('GATEWAY_TIMEOUT', 10),
         'api_key' => env('GATEWAY_API_KEY', 'TEST@123'),
         'rate_limit' => [
